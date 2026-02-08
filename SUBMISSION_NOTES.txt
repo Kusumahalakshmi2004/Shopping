@@ -1,0 +1,31 @@
+ABCDE Ventures Assignment – Submission Notes
+=============================================
+
+This project implements the full assignment as per the reference document.
+
+QUICK START FOR EVALUATOR
+-------------------------
+1. Ensure MongoDB is running (localhost:27017).
+2. Backend:
+   cd backend
+   npm install
+   cp .env.example .env
+   npm run seed
+   npm start
+   (Server runs at http://localhost:5000)
+3. Frontend (new terminal):
+   cd frontend
+   npm install
+   npm run dev
+   (Open http://localhost:3000)
+4. Register → Login → Add items to cart → Cart → Checkout → Order History.
+
+SINGLE-DEVICE BEHAVIOUR
+-----------------------
+- Login stores JWT in the user document in MongoDB.
+- If the same user tries to log in from another browser/device while already logged in, the backend returns 403 and the frontend shows the popup: "You cannot login on another device."
+- Logout clears the token in the database so the user can log in again.
+
+If port 5000 is in use: set PORT=5001 in backend/.env and update frontend/vite.config.js proxy target to http://localhost:5001.
+
+See README.md for full requirements checklist and API summary.
